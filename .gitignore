@@ -1,0 +1,21 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Build & distribution outputs (uploaded to GitHub Releases instead)
+build/
+dist/
+*.zip
+*.exe
+
+# Local test & download outputs
+downloads/
+test_downloads/
+TikTokDownloader_Portable/
+/test_*.mp4
+/test_*.py
+*.norm.mp4
+.write_test

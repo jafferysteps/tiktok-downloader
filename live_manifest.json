@@ -1,0 +1,16 @@
+{
+  "latest_version": "2.0.0",
+  "min_supported_version": "2.0.0",
+  "download_url": "https://github.com/jafferysteps/tiktok-downloader/releases/latest/download/TikTokDownloader.exe",
+  "release_notes": "v2.0.0: Single standalone EXE, Stop Download button, improved bulk & multi-PC reliability, live config sync, auto-updater, and bug reporting.",
+  "announcement": "",
+  "impersonate_profiles": [
+    "chrome124",
+    "chrome131",
+    "chrome120",
+    "edge101"
+  ],
+  "video_format": "best[vcodec^=h264][acodec!=none]/bestvideo[vcodec^=h264]+bestaudio/best[acodec!=none]/bestvideo+bestaudio/best",
+  "bug_report_email": "",
+  "bug_report_webhook": ""
+}
