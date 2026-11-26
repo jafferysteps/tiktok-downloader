@@ -5,10 +5,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Build & distribution outputs (uploaded to GitHub Releases instead)
+# Build & distribution outputs (dist_live/app_bundle.zip IS tracked for live updates)
 build/
 dist/
+seed_live/
 *.zip
+!dist_live/app_bundle.zip
 *.exe
 
 # Local test & download outputs

@@ -101,6 +101,21 @@ class TestTikTokDownloader(unittest.TestCase):
         mailto = build_mailto_url("test@example.com", "Subject", "Body text")
         self.assertTrue(mailto.startswith("mailto:test@example.com?"))
 
+    def test_live_launcher_atomic_extract(self):
+        import io
+        import tempfile
+        import zipfile
+        from main_launcher import _extract_zip_atomic
+
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("app/__init__.py", "# live test\n")
+
+        with tempfile.TemporaryDirectory() as td:
+            dest = os.path.join(td, "app_pkg")
+            _extract_zip_atomic(buf.getvalue(), dest)
+            self.assertTrue(os.path.exists(os.path.join(dest, "app", "__init__.py")))
+
 
 if __name__ == "__main__":
     unittest.main()

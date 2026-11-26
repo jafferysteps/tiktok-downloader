@@ -15,11 +15,13 @@ import customtkinter as ctk
 
 from app.bug_reporter import send_bug_report
 from app.config import (
+    APP_REV,
     APP_VERSION,
     GITHUB_REPO_URL,
     load_user_settings,
     save_user_settings,
 )
+import yt_dlp.version as ytdlp_ver
 from app.downloader import (
     TikTokDownloader,
     detect_target_type,
@@ -725,7 +727,7 @@ class ModernTikTokDownloaderGUI(ctk.CTk):
 
         self.live_status_label = ctk.CTkLabel(
             upd_row,
-            text=f"🔄 App Version: v{APP_VERSION} (Checking GitHub for live config & updates...)",
+            text=f"🔄 App v{APP_VERSION} ({APP_REV}) • Engine yt-dlp {ytdlp_ver.__version__}",
             font=ctk.CTkFont(family="Segoe UI", size=12, weight="bold"),
             anchor="w",
         )
@@ -967,16 +969,22 @@ class ModernTikTokDownloaderGUI(ctk.CTk):
                         self.email_var.set(data["bug_report_email"])
 
                     if not data.get("reachable"):
-                        self.live_status_label.configure(text=f"🔄 App Version: v{APP_VERSION} (Offline / GitHub unreachable)")
+                        self.live_status_label.configure(
+                            text=f"🔄 App v{APP_VERSION} ({APP_REV}) • Engine {ytdlp_ver.__version__} (Offline cache)"
+                        )
                     elif data.get("update_available"):
                         new_v = data.get("latest_version")
-                        self.live_status_label.configure(text=f"✨ Update available: v{new_v} (Current: v{APP_VERSION})")
+                        self.live_status_label.configure(
+                            text=f"✨ Launcher update available: v{new_v} (Current: v{APP_VERSION})"
+                        )
                         self.update_banner_label.configure(
-                            text=f"✨ New Version v{new_v} Available! {data.get('release_notes', '')[:90]}"
+                            text=f"✨ New Launcher v{new_v} Available! {data.get('release_notes', '')[:90]}"
                         )
                         self.update_banner.grid(row=1, column=0, sticky="ew", padx=16, pady=(0, 4))
                     else:
-                        self.live_status_label.configure(text=f"✔ Up to date (v{APP_VERSION}) • Live config synced")
+                        self.live_status_label.configure(
+                            text=f"✔ Live Synced: v{APP_VERSION} ({APP_REV}) • Engine {ytdlp_ver.__version__}"
+                        )
                         ann = (data.get("announcement") or "").strip()
                         if ann:
                             self.update_banner_label.configure(text=f"ℹ {ann}")

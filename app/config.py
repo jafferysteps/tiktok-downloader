@@ -7,7 +7,8 @@ import os
 from typing import Any, Dict
 
 APP_NAME = "TikTok Downloader"
-APP_VERSION = "2.0.0"
+APP_VERSION = "3.0.0"
+APP_REV = "3.0.0-1"
 
 GITHUB_OWNER = "jafferysteps"
 GITHUB_REPO = "tiktok-downloader"

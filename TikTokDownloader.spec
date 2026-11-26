@@ -1,20 +1,18 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all, collect_submodules
+from PyInstaller.utils.hooks import collect_all
 
-datas = []
+datas = [('seed_live', 'seed_live')]
 binaries = []
 hiddenimports = []
 
-for pkg in ('customtkinter', 'imageio_ffmpeg', 'curl_cffi'):
+for pkg in ('customtkinter', 'imageio_ffmpeg', 'curl_cffi', 'rich', 'requests', 'urllib3', 'websockets', 'PIL', 'certifi'):
     tmp_ret = collect_all(pkg)
     datas += tmp_ret[0]
     binaries += tmp_ret[1]
     hiddenimports += tmp_ret[2]
 
-hiddenimports += collect_submodules('yt_dlp')
-
 a = Analysis(
-    ['main.py'],
+    ['main_launcher.py'],
     pathex=[],
     binaries=binaries,
     datas=datas,
@@ -22,7 +20,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['app', 'yt_dlp'],
     noarchive=False,
     optimize=0,
 )

@@ -1,8 +1,13 @@
 {
-  "latest_version": "2.0.0",
-  "min_supported_version": "2.0.0",
+  "latest_version": "3.0.0",
+  "min_supported_version": "3.0.0",
+  "app_rev": "3.0.0-1",
+  "app_bundle_url": "https://raw.githubusercontent.com/jafferysteps/tiktok-downloader/main/dist_live/app_bundle.zip",
+  "ytdlp_mode": "auto_latest",
+  "ytdlp_version": "2026.11.23",
+  "ytdlp_whl_url": "https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl",
   "download_url": "https://github.com/jafferysteps/tiktok-downloader/releases/latest/download/TikTokDownloader.exe",
-  "release_notes": "v2.0.0: Single standalone EXE, Stop Download button, improved bulk & multi-PC reliability, live config sync, auto-updater, and bug reporting.",
+  "release_notes": "v3.0.0 Live Edition: Auto-syncs app UI/code and latest yt-dlp extractor on every launch with offline fallback cache.",
   "announcement": "",
   "impersonate_profiles": [
     "chrome124",
